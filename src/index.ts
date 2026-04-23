@@ -1,6 +1,10 @@
-import { BunRuntime } from '@effect/platform-bun';
-import { Console } from 'effect';
+import { ArrayMapExperiment } from './array-map';
+import { Engine } from './engine';
+import { SimpleRunExperiment } from './simple-run';
 
-export const program = Console.log('Hello world!');
+const engine = new Engine();
 
-program.pipe(BunRuntime.runMain);
+engine.register(ArrayMapExperiment);
+engine.register(SimpleRunExperiment);
+
+engine.run().catch(console.error);
